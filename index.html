@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Tarefas Pessoais</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Gerenciador de Tarefas Pessoais</h1>
+        
+        <form id="task-form">
+    <input type="hidden" id="task-id">
+    
+    <div>
+        <label for="nome">Nome da Tarefa:</label>
+        <input type="text" id="nome" required>
+    </div>
+    
+    <div>
+        <label for="descricao">Descrição:</label>
+        <textarea id="descricao"></textarea>
+    </div>
+    
+    <div>
+        <label for="vencimento">Data de Vencimento:</label>
+        <input type="date" id="vencimento" required>
+    </div>
+    
+    <div>
+        <label for="status">Status:</label>
+        <select id="status">
+            <option value=""disabled selected hidden>Selecionde uma opção abaixo...</option>
+            <option value="Pendente">Pendente</option>
+            <option value="Em Andamento">Em Andamento</option>
+            <option value="Concluída">Concluída</option>
+        </select>
+    </div>
+    
+    <button type="submit" id="submit-button">Cadastrar Tarefa</button>
+    <button type="button" id="cancel-edit" style="display: none;">Cancelar Edição</button>
+</form>
+
+        <hr>
+
+        <h2>Lista de Tarefas</h2>
+
+
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Pesquisar por Nome ou Descrição..." onkeyup="pesquisarTarefas()">
+            <span class="search-icon">🔍</span>
+        </div>
+        
+        <table id="task-list">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Vencimento</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                </tbody>
+        </table>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
